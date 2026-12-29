@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wheel of Feels — spin it, spill it, share it</title>
+<meta name="description" content="A fairground wheel for your feelings. Spin to decide, or land on an anonymous prompt and pin your secret to the wall.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Wheel of Feels">
+<meta property="og:description" content="A fairground wheel for your feelings. Spin to decide, or land on an anonymous prompt and pin your secret to the wall.">
+<meta property="og:image" content="social-preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,900&family=Shrikhand&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>SPIN IT <b>★</b> SPILL IT <b>★</b> SHARE IT <b>★</b> NO BAD DECISIONS <b>★</b> ANONYMOUS CONFESSIONS <b>★</b> A FAIRGROUND FOR YOUR FEELINGS <b>★</b>&nbsp;</span>
+    <span>SPIN IT <b>★</b> SPILL IT <b>★</b> SHARE IT <b>★</b> NO BAD DECISIONS <b>★</b> ANONYMOUS CONFESSIONS <b>★</b> A FAIRGROUND FOR YOUR FEELINGS <b>★</b>&nbsp;</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="sunburst" aria-hidden="true"></div>
+  <div class="hero-top">
+    <span class="stamp">Est. 2026</span>
+    <span class="hero-kicker">a fairground for your feelings</span>
+    <span class="stamp r">100% anonymous</span>
+  </div>
+  <h1>Wheel <span class="of">of</span> Feels</h1>
+  <p class="hero-tag"><span>Spin it</span><b>★</b><span>Spill it</span><b>★</b><span>Share it</span></p>
+</header>
+
+<main>
+  <section class="card stage" aria-label="Wheel">
+    <div class="mode-switch" id="modeSwitch" role="tablist" aria-label="Wheel mode">
+      <button type="button" data-mode="decide" role="tab" class="active">Decide</button>
+      <button type="button" data-mode="spill" role="tab">Spill</button>
+    </div>
+    <p class="tagline-p" id="modeTagline">Can’t choose? Let the wheel take the fall.</p>
+
+    <div class="wheel-wrap" id="wheelWrap" title="Tap the wheel to spin">
+      <canvas id="wheel" aria-label="Spin wheel"></canvas>
+      <svg class="pointer" id="pointer" viewBox="0 0 56 66" aria-hidden="true" focusable="false">
+        <path d="M6 6 L50 6 L28 60 Z" fill="#F3B42E" stroke="#231A14" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="28" cy="16" r="5.5" fill="#231A14"/>
+      </svg>
+      <button type="button" class="hub" id="hub" aria-label="Spin the wheel">SPIN!</button>
+    </div>
+
+    <div class="banner placeholder" id="banner" role="status" aria-live="polite">
+      <span class="banner-label" id="bannerLabel">Ready when you are</span>
+      <strong class="banner-text" id="bannerText">Spin to see your fate</strong>
+    </div>
+
+    <button type="button" class="spin-btn" id="spinBtn">Spin the wheel</button>
+    <p class="space-hint">or tap the wheel · press <kbd>Space</kbd></p>
+  </section>
+
+  <aside class="card panel" aria-label="Wheel editor">
+    <div>
+      <h2 id="panelTitle">Decide Wheel</h2>
+      <p class="panel-hint" id="panelHint">Add your options. The wheel makes the call.</p>
+    </div>
+
+    <form class="add-form" id="addForm" autocomplete="off">
+      <input id="addInput" type="text" maxlength="120" placeholder="Add an option…" aria-label="Add to the wheel">
+      <button type="submit" class="add-btn" id="addBtn">+ Add</button>
+    </form>
+
+    <div class="list-head">
+      <span class="list-count" id="listCount">6 options</span>
+      <button type="button" class="shuffle-btn" id="shuffleBtn">Shuffle ⤮</button>
+    </div>
+    <ul class="item-list" id="itemList"></ul>
+
+    <div class="presets" id="presets" aria-label="Quick packs"></div>
+
+    <div class="settings">
+      <label class="toggle">
+        <input type="checkbox" id="soundToggle" checked>
+        <span class="track"></span>
+        <span>Tick sounds &amp; victory chime</span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="removeToggle">
+        <span class="track"></span>
+        <span>Winner leaves the wheel (Decide)</span>
+      </label>
+    </div>
+  </aside>
+</main>
+
+<section class="wall" aria-label="Pinboard">
+  <div class="wall-head">
+    <div>
+      <h2>The Pinboard</h2>
+      <p class="wall-sub">Anonymous spills from the wheel. Read them, heart them, cut one out.</p>
+    </div>
+    <span class="count-pill" id="wallCount">0 secrets spilled</span>
+  </div>
+  <div class="board">
+    <div class="wall-grid" id="wallGrid"></div>
+  </div>
+</section>
+
+<footer class="foot">
+  Everything stays on this device. Nothing is uploaded.<b>★</b>Made for fun · Wheel of Feels <img class="foot-logo" src="logo-badge.svg" alt="Wheel of Feels logo" width="38" height="38">
+</footer>
+
+<!-- Spill ticket -->
+<div class="modal" id="spillModal" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="spillPrompt">
+    <div class="sheet-strip">★ Anonymous spill ticket ★ No. 0042 ★ No judgment ★</div>
+    <button type="button" class="x" data-close aria-label="Close">✕</button>
+    <div class="sheet-top">
+      <span class="tag" id="spillTag">CONFESS</span>
+      <span class="sheet-kicker">the wheel has spoken →</span>
+    </div>
+    <h2 class="spill-prompt" id="spillPrompt"></h2>
+    <div class="alias-row">
+      <div class="avatar" id="spillAvatar">O</div>
+      <div class="who">
+        <div class="alias-label">You are</div>
+        <div class="alias" id="spillAlias">Velvet Otter #27</div>
+      </div>
+      <button type="button" class="ghost-btn" id="rerollAlias" title="Give me a new alias">↻ New name</button>
+    </div>
+    <textarea id="spillAnswer" maxlength="280" rows="4" placeholder="Spill it. No names, no judgment…" aria-label="Your anonymous answer"></textarea>
+    <div class="sheet-foot">
+      <span class="counter" id="spillCounter">0 / 280</span>
+      <div class="sheet-actions">
+        <button type="button" class="ghost-btn" data-close>Not today</button>
+        <button type="button" class="primary-btn" id="postBtn">Pin it anonymously</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Share card -->
+<div class="modal" id="shareModal" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="sheet share-sheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="sheet-strip">★ Fresh from the pinboard ★ Cut it out ★ Pass it on ★</div>
+    <button type="button" class="x" data-close aria-label="Close">✕</button>
+    <h2 class="share-title" id="shareTitle">Confession card</h2>
+    <canvas id="shareCanvas" width="1080" height="1350"></canvas>
+    <div class="sheet-actions center">
+      <button type="button" class="ghost-btn" id="copyShare">Copy text</button>
+      <button type="button" class="primary-btn" id="downloadShare">Download image</button>
+      <button type="button" class="primary-btn" id="nativeShare" hidden>Share</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script src="app.js"></script>
+</body>
+</html>

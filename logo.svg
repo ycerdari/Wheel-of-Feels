@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 980" role="img" aria-label="Wheel of Feels">
+  <title>Wheel of Feels — logo</title>
+  <defs>
+    <clipPath id="wof-clip"><circle cx="256" cy="256" r="190"/></clipPath>
+    <pattern id="wof-dots" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <circle cx="4" cy="4" r="3.4" fill="#FFF6E6" opacity=".26"/>
+    </pattern>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;family=Fraunces:ital,opsz,wght@1,9..144,900&amp;family=Shrikhand&amp;family=Space+Mono:wght@700&amp;display=swap');
+      .wm { font-family:'Shrikhand','Fraunces',Georgia,serif; font-size:150px; }
+      .of { font-family:'Fraunces',Georgia,serif; font-style:italic; font-weight:900; font-size:86px; }
+      .tag { font-family:'Caveat','Segoe Script',cursive; font-weight:700; font-size:74px; }
+      .kick { font-family:'Space Mono','Courier New',monospace; font-weight:700; font-size:22px; letter-spacing:5px; }
+    </style>
+  </defs>
+
+  <g transform="translate(344 32)">
+  <g id="wof-mark">
+    <circle cx="265" cy="269" r="230" fill="#231A14"/>
+    <circle cx="256" cy="256" r="232" fill="#FFF6E6" stroke="#231A14" stroke-width="12"/>
+    <g clip-path="url(#wof-mark-clip)">
+      <path d="M256 256 L183.29 80.46 A190 190 0 0 1 328.71 80.46 Z" fill="#E8502E"/><path d="M256 256 L328.71 80.46 A190 190 0 0 1 431.54 183.29 Z" fill="#F3B42E"/><path d="M256 256 L431.54 183.29 A190 190 0 0 1 431.54 328.71 Z" fill="#1F8F7F"/><path d="M256 256 L431.54 328.71 A190 190 0 0 1 328.71 431.54 Z" fill="#3D6FD6"/><path d="M256 256 L328.71 431.54 A190 190 0 0 1 183.29 431.54 Z" fill="#F18AA6"/><path d="M256 256 L183.29 431.54 A190 190 0 0 1 80.46 328.71 Z" fill="#3D6FD6"/><path d="M256 256 L80.46 328.71 A190 190 0 0 1 80.46 183.29 Z" fill="#1F8F7F"/><path d="M256 256 L80.46 183.29 A190 190 0 0 1 183.29 80.46 Z" fill="#F3B42E"/>
+      <circle cx="256" cy="256" r="190" fill="url(#wof-mark-dots)"/>
+    </g>
+    <circle cx="256" cy="256" r="190" fill="none" stroke="#231A14" stroke-width="10"/>
+    <g stroke="#231A14" stroke-width="9" stroke-linecap="round"><line x1="256" y1="256" x2="183.29" y2="80.46"/><line x1="256" y1="256" x2="328.71" y2="80.46"/><line x1="256" y1="256" x2="431.54" y2="183.29"/><line x1="256" y1="256" x2="431.54" y2="328.71"/><line x1="256" y1="256" x2="328.71" y2="431.54"/><line x1="256" y1="256" x2="183.29" y2="431.54"/><line x1="256" y1="256" x2="80.46" y2="328.71"/><line x1="256" y1="256" x2="80.46" y2="183.29"/></g>
+    <g fill="#F3B42E" stroke="#231A14" stroke-width="7"><circle cx="175.25" cy="61.06" r="12"/><circle cx="336.75" cy="61.06" r="12"/><circle cx="450.94" cy="175.25" r="12"/><circle cx="450.94" cy="336.75" r="12"/><circle cx="336.75" cy="450.94" r="12"/><circle cx="175.25" cy="450.94" r="12"/><circle cx="61.06" cy="336.75" r="12"/><circle cx="61.06" cy="175.25" r="12"/></g>
+    <circle cx="256" cy="256" r="62" fill="#E8502E" stroke="#231A14" stroke-width="12"/>
+    <polygon points="256.0,222.0 264.5,244.3 288.3,245.5 269.8,260.5 276.0,283.5 256.0,270.5 236.0,283.5 242.2,260.5 223.7,245.5 247.5,244.3" fill="#FFF6E6"/>
+    <polygon points="216,46 308,46 262,138" fill="#231A14" stroke="#231A14" stroke-width="12" stroke-linejoin="round"/>
+    <polygon points="210,40 302,40 256,132" fill="#F3B42E" stroke="#231A14" stroke-width="12" stroke-linejoin="round"/>
+    <circle cx="256" cy="66" r="10" fill="#231A14"/>
+  </g>
+  </g>
+
+  <g transform="rotate(-1.4 600 680)">
+    <text class="wm" x="84.1" y="731.0" fill="#E8502E">Wheel</text>
+    <text class="wm" x="723.4" y="731.0" fill="#E8502E">Feels</text>
+    <text class="wm" x="77.1" y="724.0" fill="#231A14">Wheel</text>
+    <text class="of" x="618.1" y="714.0" fill="#231A14" text-anchor="middle" transform="rotate(-7 650.3 682.0)">of</text>
+    <text class="of" x="614.1" y="710.0" fill="#E8502E" text-anchor="middle" transform="rotate(-7 650.3 682.0)">of</text>
+    <text class="wm" x="716.4" y="724.0" fill="#231A14">Feels</text>
+  </g>
+
+  <g transform="rotate(.7 600 820)">
+    <line x1="176" y1="773" x2="1024" y2="773" stroke="#231A14" stroke-width="4" stroke-linecap="round"/>
+    <line x1="176" y1="868" x2="1024" y2="868" stroke="#231A14" stroke-width="4" stroke-linecap="round"/>
+    <text class="tag" x="600" y="843" fill="#231A14" text-anchor="middle">Spin it &#9733; Spill it &#9733; Share it</text>
+  </g>
+
+  <text class="kick" x="600" y="930" fill="#231A14" fill-opacity=".62" text-anchor="middle">A FAIRGROUND FOR YOUR FEELINGS</text>
+</svg>
